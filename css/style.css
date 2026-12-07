@@ -46,6 +46,7 @@ h2 { color: var(--bordeaux); border-left: 6px solid var(--or); padding-left: .7r
 .galerie { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .galerie figure { margin: 0; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .15); position: relative; }
 .galerie img, .galerie .manquante { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.galerie.images-floues img { filter: blur(8px); }
 .galerie .manquante { background: var(--creme); color: var(--bordeaux); display: flex; align-items: center; justify-content: center; text-align: center; padding: .5rem; }
 .galerie figure::after { /* filigrane visuel de secours */
   content: "Palais Lumière – NOM_DU_GROUPE";
