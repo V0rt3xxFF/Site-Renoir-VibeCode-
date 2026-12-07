@@ -1,0 +1,100 @@
+/* Identité visuelle « Renoir » : bordeaux, or, crème – lumière et douceur impressionniste */
+:root {
+  --bordeaux: #6b2c47;
+  --or: #c8952b;
+  --creme: #ece3d0;
+  --papier: #faf6ee;
+  --texte: #2a1f24;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--texte);
+  background: var(--papier);
+  line-height: 1.65;
+}
+
+/* En-tête et menu */
+.entete {
+  background: linear-gradient(135deg, var(--bordeaux), #8a4a63 60%, var(--or));
+  color: #fff;
+  text-align: center;
+  padding: 2rem 1rem 0;
+}
+.surtitre { letter-spacing: .15em; text-transform: uppercase; font-size: .8rem; margin: 0; }
+h1 { font-size: 2.6rem; margin: .4rem 0; color: #f6d68a; }
+.sous-titre { margin: 0 auto 1.5rem; max-width: 50rem; }
+.menu {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem;
+  background: rgba(107, 44, 71, .96);
+  padding: .8rem 1rem;
+}
+.menu a { color: #fff; text-decoration: none; padding: .2rem .4rem; border-bottom: 2px solid transparent; }
+.menu a:hover, .menu a:focus { border-bottom-color: var(--or); }
+
+/* Sections */
+main { max-width: 64rem; margin: 0 auto; padding: 1rem; }
+section { padding: 2rem 0; border-bottom: 1px solid var(--creme); scroll-margin-top: 4rem; }
+h2 { color: var(--bordeaux); border-left: 6px solid var(--or); padding-left: .7rem; }
+.intro, .note { font-size: .9rem; color: #6a5a60; }
+.a-completer { background: #fff3b0; padding: 0 .3rem; }
+
+/* Galerie des 12 œuvres */
+.galerie { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.galerie figure { margin: 0; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .15); position: relative; }
+.galerie img, .galerie .manquante { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.galerie .manquante { background: var(--creme); color: var(--bordeaux); display: flex; align-items: center; justify-content: center; text-align: center; padding: .5rem; }
+.galerie figure::after { /* filigrane visuel de secours */
+  content: "Palais Lumière – NOM_DU_GROUPE";
+  position: absolute; right: .4rem; bottom: 3.2rem;
+  font-size: .7rem; color: rgba(255, 255, 255, .85); text-shadow: 0 0 3px #000;
+}
+.galerie figcaption { padding: .5rem .7rem; font-size: .85rem; }
+button {
+  font: inherit; cursor: pointer; padding: .5rem 1.1rem; margin-top: 1rem;
+  background: var(--bordeaux); color: #fff; border: 2px solid var(--bordeaux); border-radius: 4px;
+}
+button:hover { background: var(--or); border-color: var(--or); color: #2a1f24; }
+
+/* Accès */
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+iframe { width: 100%; min-height: 300px; border: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
+
+/* Chronologie */
+.chrono { list-style: none; padding: 0; border-left: 3px solid var(--or); }
+.chrono li { margin: 0 0 .7rem 1rem; }
+.chrono span { display: inline-block; min-width: 4.5rem; font-weight: bold; color: var(--bordeaux); }
+
+/* Noyau impressionniste */
+.noyau { padding-left: 1.2rem; }
+.noyau li { margin-bottom: .4rem; }
+.noyau .vedette { list-style: none; margin-left: -1.2rem; background: var(--creme); border-left: 6px solid var(--or); padding: .8rem 1rem; font-size: 1.1rem; }
+.noyau .vedette span { display: block; font-size: .9rem; }
+
+/* Pied de page */
+.pied { background: var(--bordeaux); color: #fff; text-align: center; padding: 1.5rem 1rem 6rem; }
+.pied .note { color: #e8d9de; max-width: 50rem; margin: 0 auto; }
+.gerer { text-align: center; margin: 0; padding: .5rem; background: var(--bordeaux); }
+.gerer a { color: #f6d68a; }
+
+/* Bandeau cookies (pied de page, fixe) */
+.cookies {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+  background: #2a1f24; color: #fff; padding: 1rem 1.5rem; font-size: .9rem;
+}
+.cookies[hidden] { display: none; }
+.cookies p { margin: 0; flex: 1 1 28rem; }
+.cookies button { margin: 0 .3rem; }
+
+/* Responsive (smartphone et tablette) */
+@media (max-width: 900px) { .galerie { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) {
+  h1 { font-size: 1.8rem; }
+  .galerie { grid-template-columns: repeat(2, 1fr); }
+  .deux-colonnes { grid-template-columns: 1fr; }
+  .menu { gap: .2rem .6rem; font-size: .9rem; }
+}
